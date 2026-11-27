@@ -1,12 +1,9 @@
 //Part 1 data block
 //Temp, a predictor, indicate observed temperature difference
 //height, a response, indicate observed mean tree height
-
-//What does those lower=0 or lower=1 for? When should we add them?
-//When should we use array or vector?
-
+//lower=0 : minimum value=0
 data {
-  int<lower=0> N;
+  int<lower=1> N;
   vector[N] Temp;
   vector[N] height;
 }
@@ -26,19 +23,27 @@ parameters {
 
 //Part 3 model block
 model {
-  //set the equation used for calculating the expected log (height)
-  mu = alpha + beta1*Temp + beta2 * Temp^2
   //Set prior distributions (privious understanding about each parameter)
   alpha ~ normal(5,3);
   beta1 ~ normal(1,0.5);
   beta2 ~ normal(0,0.5);
-  //Why is sigma here use exponential?
+//Sigma all positive value
   sigma ~ exponential (1);
-  
-  //Is vector[N] mu used to define mu?
-  vector [N] mu = alpha + alpha + beta1*Temp + beta2 * Temp^2 
-
+//set the equation used for calculating the expected log (height)
+  vector [N] mu = alpha + beta1*Temp + beta2 * Temp^2 
 //Likelihood
   log(height) ~ normal(mu,sigma);
 }
 
+//Posterior predictive simulation
+generated quantities {
+vector [N] height_pred;
+
+  for  (n in 1:N) {
+//Calculate expected log(height)
+    real mu_pred = alpha + beta1*Temp[n] + beta2 * Temp[n]^2;
+    real log_height_pred = normal_rng (mu_pred, sigma);
+// Convert the log value back to the original hieght scale
+    height_pred[n]=exp(log_height_pred);
+  }
+}

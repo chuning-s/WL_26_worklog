@@ -86,3 +86,8 @@ I met with Mao, and she taught me more about Bayesian modeling in Stan. My next 
 2. Posterior predictive checks
 3. Continue Crossdating
 My daily log has already turned into a weekly log. My fault!
+
+Nov. 29th 2026
+After working for 4 consecutive days, I have made up 6.25 hours for the week of Dec. 7th to Dec. 11th. I worked on writing the data simulation and posterior predictive check code, as well as crossdating for AV06. I hope to also make up the hours for Dec. 14th to Dec. 18th, but I'm running out of things to do...
+
+Most of the time, crossdating helps me improve the correlation between two samples from the same tree, but other times, improving the correlation for one sample reduces it for the other, so I have to find a balance between them. Really weird.

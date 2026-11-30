@@ -28,7 +28,7 @@ model {
   beta2 ~ normal(0,0.5);
   sigma ~ exponential (1);
 //set the equation used for calculating the expected log (height)
-  vector [N] mu = alpha + beta1*Temp + beta2 * Temp^2 
+  vector [N] mu = alpha + beta1*Temp + beta2 * Temp^2;
 //Likelihood
   log(height) ~ normal(mu,sigma);
 }
@@ -40,8 +40,8 @@ vector [N] height_pred;
 
   for  (n in 1:N) {
 //Generates random mu and height from normal distribution
-    real mu_pred[n] = alpha + beta1*Temp[n] + beta2 * Temp[n]^2;
-    real log_height_pred[n] = normal_rng (mu_pred, sigma);
+    real mu_pred= alpha + beta1*Temp[n] + beta2 * Temp[n]^2;
+    real log_height_pred= normal_rng (mu_pred, sigma);
 // Convert the log value back to the original hieght scale
     height_pred[n]=exp(log_height_pred);
   }

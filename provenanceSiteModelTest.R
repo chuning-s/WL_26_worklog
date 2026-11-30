@@ -13,7 +13,7 @@ beta1<- 0.5
 beta2 <- -0.05
 sigma <- 0.25
 
-#Set temperature values
+#Set temperature values?
 MAT_P <- 7
 MAT_S <- -4
 

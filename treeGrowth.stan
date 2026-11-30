@@ -1,7 +1,7 @@
 //Part 1 data block
 //Temp, a predictor, indicate observed temperature difference
 //height, a response, indicate observed mean tree height
-//lower=0 : minimum value=0
+//lower=1 : minimum value=1
 data {
   int<lower=1> N;
   vector[N] Temp;
@@ -9,7 +9,6 @@ data {
 }
 
 //Part 2 parameters block
-//theta=(alpha, beta1, beta2, sigma)
 //alpha: unknown intercept, baseline height when MAT difference=0
 //beta1: unknown linear coefficient
 //beta2: unknown quadratic coefficient
@@ -27,7 +26,6 @@ model {
   alpha ~ normal(5,3);
   beta1 ~ normal(1,0.5);
   beta2 ~ normal(0,0.5);
-//Sigma all positive value
   sigma ~ exponential (1);
 //set the equation used for calculating the expected log (height)
   vector [N] mu = alpha + beta1*Temp + beta2 * Temp^2 
@@ -35,14 +33,15 @@ model {
   log(height) ~ normal(mu,sigma);
 }
 
-//Posterior predictive simulation
+//Part 4: Posterior predictive simulation
 generated quantities {
+//Create a vector to store N simulated observations
 vector [N] height_pred;
 
   for  (n in 1:N) {
-//Calculate expected log(height)
-    real mu_pred = alpha + beta1*Temp[n] + beta2 * Temp[n]^2;
-    real log_height_pred = normal_rng (mu_pred, sigma);
+//Generates random mu and height from normal distribution
+    real mu_pred[n] = alpha + beta1*Temp[n] + beta2 * Temp[n]^2;
+    real log_height_pred[n] = normal_rng (mu_pred, sigma);
 // Convert the log value back to the original hieght scale
     height_pred[n]=exp(log_height_pred);
   }

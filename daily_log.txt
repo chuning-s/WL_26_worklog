@@ -95,3 +95,7 @@ Dec. 1st 2026
 I was planning to meet with Victor and write a Tumblr post about his research before he leaves this week, but both of us have been pretty busy recently, so we decided to meet in January instead.
 Now I'm in a really awkward situation... I've finished everything I can work on for now, but I still have some working hours to complete.
 Therefore I spend an hour roughly finished reading Chapter 13 of Bayesian Workflow, as suggested by Mao, and learned that there are several approaches besides MCMC that provide simpler and faster, though potentially less accurate, ways to approximate posterior distributions for model parameters.
+
+Dec. 4th 2026
+I met with Mao to discuss the posterior check plots and successfully generated plots for all four parameters using the code written by Mao. I also added plenty of notes in case I forget how the code works.
+I still need to generate a matrix of scatterplots using pairs() to examine potential relationships between the parameters. However, I may need to wait for Mao to provide some example code before proceeding.

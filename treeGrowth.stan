@@ -42,7 +42,7 @@ vector [N] height_pred;
 //Generates random mu and height from normal distribution
     real mu_pred= alpha + beta1*Temp[n] + beta2 * Temp[n]^2;
     real log_height_pred= normal_rng (mu_pred, sigma);
-// Convert the log value back to the original hieght scale
+// Convert the log value back to the original height scale
     height_pred[n]=exp(log_height_pred);
   }
 }

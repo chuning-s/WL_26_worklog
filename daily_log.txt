@@ -89,5 +89,9 @@ My daily log has already turned into a weekly log. My fault!
 
 Nov. 29th 2026
 After working for 4 consecutive days, I have made up 6.25 hours for the week of Dec. 7th to Dec. 11th. I worked on writing the data simulation and posterior predictive check code, as well as crossdating for AV06. I hope to also make up the hours for Dec. 14th to Dec. 18th, but I'm running out of things to do...
-
 Most of the time, crossdating helps me improve the correlation between two samples from the same tree, but other times, improving the correlation for one sample reduces it for the other, so I have to find a balance between them. Really weird.
+
+Dec. 1st 2026
+I was planning to meet with Victor and write a Tumblr post about his research before he leaves this week, but both of us have been pretty busy recently, so we decided to meet in January instead.
+Now I'm in a really awkward situation... I've finished everything I can work on for now, but I still have some working hours to complete.
+Therefore I spend an hour roughly finished reading Chapter 13 of Bayesian Workflow, as suggested by Mao, and learned that there are several approaches besides MCMC that provide simpler and faster, though potentially less accurate, ways to approximate posterior distributions for model parameters.

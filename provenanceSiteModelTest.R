@@ -1,7 +1,6 @@
 library(rstan)
 library(dplyr)
 library(tidyverse)
-library(colormap)
 
 set.seed(123)
 #Only one site with one MAT value
@@ -45,34 +44,54 @@ mod <- stan_model (file="treeGrowth.stan")
 fit <- sampling(mod, stanData, 
                 iter=2000, warmup=1000, chains=4)
 
+pairs(
+  fit,
+  pars = c("alpha", "beta1", "beta2", "sigma")
+)
+
 #Create an environment for plot
 util <- new.env()
 source('mcmc_analysis_tools_rstan.R', local=util)
 source('mcmc_visualization_tools.R', local=util)
 
+#pre-iteration, pre-chain information about the HMC
 diagnostics <- util$extract_hmc_diagnostics(fit)
-
 print(util$check_all_hmc_diagnostics(diagnostics))
+#Divergent Hamiltonian transitions result from unstable numerical trajectories
+
 samples<- util$extract_expectand_vals(fit)
 names(samples)
 
+#Select parameters
 names <- c(grep('alpha', names(samples), value=TRUE),
            grep('beta1', names(samples), value=TRUE),
            grep('beta2', names(samples), value=TRUE),
            grep('sigma', names(samples), value=TRUE))
 
+#Check parameters
 base_samples <- util$filter_expectands(samples,names)
 print(util$check_all_expectand_diagnostics(base_samples))
+#All expectands checked appear to be behaving well enough for reliable
+
+# Print out mean, sd, 2.5%, 25%, 50%, 75%, 97.5%, n_eff and Rhat for all the parameters
+print(util$check_all_expectand_diagnostics(base_samples))
+print(fit, pars=names)
+
+#making pairs plot
+pdf("pairsPlotSimpleAge.pdf", height=9, width=9)
+#3 graph per row, 3 rows intotal
+par(mfrow=c(3,3))
 util$plot_div_pairs(names, names, samples, diagnostics)
+dev.off()
 
 pdf("priorPosteriorPlotSimple.pdf", height = 9, width = 9)
-
-#Graph according to settings, 50 indicates the resolution of parameter
+par(mfrow=c(3,3))
+#Plot the posterior, 50 indicates the resolution of parameter
 util$plot_expectand_pushforward(samples[['alpha']], 50, display_name = "alpha(intercept)")
 
-#dnorm value from stan model
-#blue line: the set distribution of parameter in .stan
-#brown curve: the simulated parameter value distribution by model
+#In 'dnorm' are values from .stan model
+#blue line: the set distribution of parameter (prior) in .stan
+#brown curve: the simulated parameter value distribution (posterior) by model
 curve(dnorm(x, 5,3),
       add = TRUE,
       col = "blue",
@@ -102,3 +121,4 @@ curve(dexp(x,rate=1),
       lwd = 2)
 abline(v = 0.25, col = "red", lwd = 2)
 dev.off()
+

@@ -8,32 +8,44 @@ set.seed(123)
 n_trees <- 10
 
 #Set parameter values
+S <- 5 #Number of Sites
+n_per_site <-10 #Number of trees per site
 alpha <- 3
 beta1<- 0.5 
 beta2 <- -0.05
 sigma <- 0.25
 
-#Set temperature values?
+#Make the provenance temperature constant
 MAT_P <- 7
-MAT_S <- -4
+
+#Create a dataframe for Site temperature, with 5 site with 5 different MAT
+sclim <- data.frame (Site=paste0("S", 1:S),
+                     MAT_S = seq(4,11,length.out=S))
+#Create another dataframe for provenance
+pclim <- data.frame (Prov="P1", MAT_P)
+
+#Tree Dataframe, each site has 10 trees
+d<- data.frame (tree_ID = rep(1:n_per_site, times=S),
+                Site = rep (sclim$Site, each = n_per_site),
+                Prov = "P1")
+
+
 
 #Calculate temperature difference
-Temp_dif <- MAT_S-MAT_P
+Temp_dif <- sclim$MAT_S [match (d$Site, sclim$Site)] - pclim$MAT_P [match(d$Prov, pclim$Prov)]
 
+#Create a new dataframe and change tree ID into unique key
+treeData <- data.frame(key=paste(d$Site, d$tree_ID, sep = "_"))
 #Calculate expected log(height)
 mu <- alpha+beta1 * Temp_dif + beta2 * Temp_dif^2
-
-#Create a dataframe for one site
-d <- data.frame (
-  tree_ID = 1:n_trees,
-  Site="S1",
-  Prov="P1",
-  Temp = Temp_dif
-)
 
 #Generate N random height from a normal distribution 
 #based on mu as mean and sigma as SD
 d$HT <- exp(rnorm(nrow(d), mu, sigma))
+
+d<-merge(d, sclim[,c("Site", "MAT_S")], by="Site", all.x=TRUE)
+d<-merge(d,pclim[,c("Prov", "MAT_P")], by="Prov", all.x=TRUE)
+d$Temp <- d$MAT_S - d$MAT_P
 
 #Create a list for stan model to read
 stanData <- list (N=nrow(d), 

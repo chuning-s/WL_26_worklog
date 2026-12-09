@@ -29,13 +29,9 @@ d<- data.frame (tree_ID = rep(1:n_per_site, times=S),
                 Site = rep (sclim$Site, each = n_per_site),
                 Prov = "P1")
 
-
-
 #Calculate temperature difference
 Temp_dif <- sclim$MAT_S [match (d$Site, sclim$Site)] - pclim$MAT_P [match(d$Prov, pclim$Prov)]
 
-#Create a new dataframe and change tree ID into unique key
-treeData <- data.frame(key=paste(d$Site, d$tree_ID, sep = "_"))
 #Calculate expected log(height)
 mu <- alpha+beta1 * Temp_dif + beta2 * Temp_dif^2
 

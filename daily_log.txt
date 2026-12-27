@@ -99,3 +99,6 @@ Therefore I spend an hour roughly finished reading Chapter 13 of Bayesian Workfl
 Dec. 4th 2026
 I met with Mao to discuss the posterior check plots and successfully generated plots for all four parameters using the code written by Mao. I also added plenty of notes in case I forget how the code works.
 I still need to generate a matrix of scatterplots using pairs() to examine potential relationships between the parameters. However, I may need to wait for Mao to provide some example code before proceeding.
+
+Dec. 27th 2026
+I finished my finals and took a few days off. I tried fitting the Stan model using real data, but some parameters remained correlated.
